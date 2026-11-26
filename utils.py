@@ -1113,6 +1113,8 @@ def get_classes(project):
     return classes
 
 def save_classes(project, classes):
+    if not os.path.exists(project.root_path):
+        return
     classes_file = os.path.join(project.root_path, 'classes.txt')
     with open(classes_file, 'w', encoding='utf-8') as f:
         f.write('\n'.join(classes))
