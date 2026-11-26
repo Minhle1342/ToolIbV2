@@ -19,6 +19,7 @@ from models import (
     TrainingWorker,
 )
 import utils
+from jev_review import jev_review_bp
 import hashlib
 import os
 import re
@@ -366,6 +367,7 @@ def run_auto_label_prediction(model_path, target, settings):
 
 
 api_bp = Blueprint('api', __name__)
+api_bp.register_blueprint(jev_review_bp)
 
 # --- Projects ---
 @api_bp.route('/system/select-directory', methods=['POST'])

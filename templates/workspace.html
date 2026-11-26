@@ -376,6 +376,9 @@
                         onclick="editor.setMode('auto_label_region')">
                         <i class="fa-solid fa-crop-simple text-lg"></i>
                     </button>
+                    <button type="button" id="btnJevReview"
+                        class="px-2 py-1 text-sm text-content-muted hover:text-primary rounded hover:bg-panel"
+                        title="Duyệt SKU cho Colgate_Other và TB_Other">Duyệt SKU</button>
                 </div>
 
                 <!-- Group 5: Sequence & Bounding Box View Options -->
@@ -1067,6 +1070,49 @@
 <script src="{{ url_for('static', filename='js/fabric.min.js') }}"></script>
 <script src="{{ url_for('static', filename='js/editor.js') }}"></script>
 <script src="{{ url_for('static', filename='js/workspace.js') }}"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/jev_review.css') }}">
+<dialog id="jevReviewDialog" class="jev-review bg-panel text-content border border-border rounded-lg shadow-xl"
+    aria-labelledby="jevReviewTitle">
+    <header class="jev-review-header">
+        <div>
+            <h2 id="jevReviewTitle">Duyệt SKU</h2>
+            <p id="jevReviewImage" class="text-content-muted"></p>
+        </div>
+        <button type="button" id="jevReviewClose" class="jev-review-button border-border">Đóng</button>
+    </header>
+    <div class="jev-review-controls border-border">
+        <div class="jev-review-actions">
+            <button type="button" id="jevReviewSuggestions" class="jev-review-button border-border">Gợi ý</button>
+            <button type="button" id="jevReviewHistory" class="jev-review-button border-border">Lịch sử</button>
+        </div>
+        <span id="jevReviewProgress" role="status"></span>
+        <button type="button" id="jevReviewRun" class="jev-review-button jev-review-primary">Chạy Jev</button>
+    </div>
+    <div id="jevReviewModePanel" class="jev-review-mode border-border">
+        <label for="jevReviewRunMode">Chế độ</label>
+        <select id="jevReviewRunMode" class="bg-surface text-content border-border">
+            <option value="recommended">Khuyến nghị</option>
+            <option value="single">Từng box</option>
+            <option value="custom">Tùy chỉnh</option>
+        </select>
+        <span id="jevReviewModeSummary" class="text-content-muted" aria-live="polite"></span>
+        <div id="jevReviewCustomSizes" hidden>
+            <label>Kem đánh răng
+                <input id="jevReviewToothpasteSize" class="bg-surface text-content border-border"
+                    type="number" min="1" max="12" step="1" value="2" required>
+            </label>
+            <label>Bàn chải
+                <input id="jevReviewToothbrushSize" class="bg-surface text-content border-border"
+                    type="number" min="1" max="12" step="1" value="6" required>
+            </label>
+        </div>
+    </div>
+    <div class="jev-review-body">
+        <div id="jevReviewList" class="jev-review-list border-border" aria-label="Box cần duyệt"></div>
+        <section id="jevReviewDetail" class="jev-review-detail" aria-label="Chi tiết box"></section>
+    </div>
+</dialog>
+<script src="{{ url_for('static', filename='js/jev_review.js') }}"></script>
 <script src="{{ url_for('static', filename='js/workspace_bulk_tags.js') }}"></script>
 <script src="{{ url_for('static', filename='js/socket.io.min.js') }}"></script>
 <script src="{{ url_for('static', filename='js/collaboration.js') }}"></script>

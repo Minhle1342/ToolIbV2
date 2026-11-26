@@ -1364,7 +1364,7 @@ class Workspace {
         `).join('');
     }
 
-    async save(silent = false) {
+    async save(silent = false, { preserveDraft = false } = {}) {
         if (!currentImage) return;
 
         const btn = document.querySelector('button[onclick="currentWorkspace.save()"]');
@@ -1397,6 +1397,11 @@ class Workspace {
 
             const result = await API.saveLabel(data);
 
+            if (preserveDraft && result.ignored) {
+                const error = new Error('The server ignored the save because the annotation changed.');
+                error.status = 409;
+                throw error;
+            }
             currentImage.label_revision = result.revision;
 
             if (result.ignored) {
@@ -1478,7 +1483,16 @@ class Workspace {
                     }, 1000);
                 }
             }
+            return true;
         } catch (error) {
+            if (preserveDraft) {
+                if (btnSpan && btn) {
+                    btnSpan.setAttribute('data-i18n', originalI18n);
+                    btnSpan.textContent = originalText;
+                    btn.className = originalClasses;
+                }
+                throw error;
+            }
             if (error.status === 409 && error.payload && error.payload.conflict) {
                 try {
                     const latestState = await API.getLabelState(currentImage.id);
